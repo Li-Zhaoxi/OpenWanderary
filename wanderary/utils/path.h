@@ -13,4 +13,13 @@ std::string basename(const std::string &filepath);
 // 文件后缀名
 std::string extname(const std::string &filepath);
 
+// 获取用户根目录
+std::string homepath();
+
+// 创建根目录
+bool mkdir(const std::string &path);
+
+// 删除文件
+bool rm(const std::string &path);
+
 }  // namespace wdr::path

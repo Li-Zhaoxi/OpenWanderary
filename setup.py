@@ -62,8 +62,8 @@ setuptools.setup(
     include_package_data=True,
     entry_points={
         "console_scripts": [
-            "wdr-waymo-dataset-to-foxglove=tools/waymo_dataset_to_foxglove:main", # noqa
-            "wdr-construct-calibration-files=tools/construct_calibration_files:main", # noqa
+            f"wdr-waymo-dataset-to-foxglove={py_config['pakcage_name']}.tools.waymo_dataset_to_foxglove:main", # noqa
+            f"wdr-construct-calibration-files={py_config['pakcage_name']}.tools.construct_calibration_files:main", # noqa
         ]
     }
 )

@@ -8,8 +8,16 @@ find_package(gflags REQUIRED)
 find_package(OpenCV 4 REQUIRED)
 find_package(Boost 1.71.0 REQUIRED)
 find_package(Eigen3 REQUIRED)
+find_package(GTest REQUIRED)
+find_package(pybind11 REQUIRED)
+find_package(pybind11_json REQUIRED)
 find_package(TBB REQUIRED)
 find_package(yaml-cpp REQUIRED)
+find_package(indicators REQUIRED)
+find_package(Protobuf REQUIRED)
+find_package(mcap REQUIRED)
+find_package(absl REQUIRED)
+find_package(ZLIB REQUIRED)
 
 include_directories(
   ${EIGEN3_INCLUDE_DIRS}

@@ -67,10 +67,10 @@ void ConvertYoloFeature::Forward2D(const std::vector<cv::Mat> &feats,
   for (int i = 1; i < feat_num; i += 2) {
     const auto &feat = feats[i];
     if (!CheckFeatureDimValid(feat, {1, -1, -1, cfg_.reg_num_ * 4},
-                              cv::DataType<float>::type)) {
+                              cv::DataType<int>::type)) {
       std::stringstream ss;
       ss << "第" << i << "个特征图的信息(" << LogFeatureDim(feat)
-         << ")与期望的特征信息(dtype: " << cv::DataType<float>::type
+         << ")与期望的特征信息(dtype: " << cv::DataType<int>::type
          << ", dims: 1,-1,-1," << cfg_.reg_num_ * 4 << ")不匹配.";
       LOG(FATAL) << ss.str();
     }

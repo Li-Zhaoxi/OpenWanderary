@@ -134,6 +134,9 @@ std::string ConvertBox2DToMsg(int64_t timestamp, const Box2D &box,
     case Label2DSource::kWaymo:
       color = wdr::vis::WaymoTypeColormap().getColor(label.id, &label_str);
       break;
+    case Label2DSource::kCustom:
+      color = cv::Scalar(0, 0, 255, 255);
+      label_str = std::to_string(label.id);
     default:
       LOG(FATAL) << "unsupported label source: "
                  << Label2DSource2str(label.source);

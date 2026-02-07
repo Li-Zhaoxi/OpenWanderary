@@ -23,3 +23,6 @@ debug:
 release:
 	cmake -S . -B build_release -DCMAKE_BUILD_TYPE=Release; \
 	make -j6 -C build_release/;
+
+install_release:
+	cmake --install build_release;

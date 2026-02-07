@@ -47,4 +47,22 @@ std::string extname(const std::string &filepath) {
   return fs::path(filepath).extension().string();
 }
 
+std::string homepath() { return fs::path(getenv("HOME")).string(); }
+
+bool mkdir(const std::string &path) {
+  if (fs::exists(path)) return true;
+  return fs::create_directories(path);
+}
+
+bool rm(const std::string &path) {
+  if (!fs::exists(path)) return true;
+
+  if (fs::is_directory(path))
+    return fs::remove_all(path);
+  else
+    return fs::remove(path);
+
+  return false;  // never reach here
+}
+
 }  // namespace wdr::path

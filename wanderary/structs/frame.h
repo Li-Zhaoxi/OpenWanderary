@@ -8,6 +8,7 @@
 #include <vector>
 
 #include <wanderary/structs/box.h>
+#include <wanderary/structs/calibration.h>
 #include <wanderary/structs/enums.h>
 #include <wanderary/utils/enum_traits.h>
 
@@ -95,8 +96,13 @@ class MultiModalFrame {
   std::map<SensorNameID, std::reference_wrapper<const ImageFrame>>
   camera_frames() const;
 
+  void SetCalibrationManager(CalibrationManager &&calib) {
+    calibs_ = std::make_shared<CalibrationManager>(std::move(calib));
+  }
+
  private:
   std::map<SensorNameID, ImageFrame> camera_frames_;  // 图像帧
+  std::shared_ptr<CalibrationManager> calibs_;        // 多传感器之间的标定信息
 };
 
 }  // namespace wdr
